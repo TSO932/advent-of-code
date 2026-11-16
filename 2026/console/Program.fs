@@ -1,0 +1,7 @@
+﻿open AoC
+open _2026
+
+let readInput day = AoC.Input.readLines 2026 day
+let readInputLine day = (readInput day)[0]
+
+printfn "Day  1 Part 1: %i" (Day01Part1.run (readInput 1))

@@ -1,6 +1,7 @@
 <!-- Directory.Build.targets -->
 <Project>
   <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <LangVersion>latest</LangVersion>
     <IsPackable>false</IsPackable>
     <GenerateProgramFile>false</GenerateProgramFile>
   </PropertyGroup>
