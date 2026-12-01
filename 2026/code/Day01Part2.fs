@@ -7,9 +7,8 @@ module Day01Part2 =
     let run (input: seq<string>) =
 
         input
-        |> Seq.groupBy id
-        |> Seq.sortBy  (fun (_, a) -> Seq.length a)
-        |> Seq.windowed 3
-        |> Seq.head
+        |> Seq.countBy id
+        |> Seq.sortBy snd
+        |> Seq.truncate 3
         |> Seq.map (fst >> int)
-        |> Seq.fold (*) 1
+        |> Seq.reduce (*)
