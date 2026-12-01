@@ -6,4 +6,10 @@ module Day01Part1 =
 
     let run (input: seq<string>) =
 
-        0
+        input
+        |> Seq.groupBy id
+        |> Seq.sortByDescending  (fun (_, a) -> Seq.length a)
+        |> Seq.windowed 3
+        |> Seq.head
+        |> Seq.map (fst >> int)
+        |> Seq.fold (*) 1
