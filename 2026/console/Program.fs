@@ -6,3 +6,4 @@ let readInputLine day = (readInput day)[0]
 
 printfn "Day  1 Part 1: %i" (Day01Part1.run (readInput 1))
 printfn "Day  1 Part 2: %i" (Day01Part2.run (readInput 1))
+printfn "Day  2 Part 1: %i" (Day02Part1.run (readInputLine 2))
