@@ -51,3 +51,7 @@ let readLines year day =
 
         File.WriteAllText(localPath, response)
         response.Split([| "\r\n"; "\n" |], StringSplitOptions.None)
+
+let getTestInput year day testNumber =
+        File.ReadAllLines(Path.Combine(repoRoot, sprintf "%i" year, "test", "data", sprintf "Day%02i" day, sprintf "test%02i.txt" testNumber))
+
