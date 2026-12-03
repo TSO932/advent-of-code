@@ -1,53 +1,36 @@
 namespace _2026
 
-open System
+open System.Collections.Generic
 
 module Day03Part2 =
 
     let run (input: seq<string>) =
-        
-        let trees =
-            input
-            |> Seq.mapi (fun y line -> line |> Seq.mapi (fun x c -> (c = '#', (x, y))))
-            |> Seq.concat
-            |> Seq.filter fst
-            |> Seq.map snd
+        let points = ResizeArray<int * int>()
+        let lookup = HashSet<int * int>()
 
-        let setsOfFour =
-            trees
-            |> Seq.map (fun p1 -> trees
-                                    |> Seq.map (fun p2 -> trees
-                                                            |> Seq.map (fun p3 -> trees
-                                                                                    |> Seq.map (fun p4 -> (p1, p2, p3, p4)))))
-            |> Seq.concat
-            |> Seq.concat
-            |> Seq.concat        
+        input
+        |> Seq.iteri (fun y line ->
+            line
+            |> Seq.iteri (fun x c ->
+                if c = '#' then
+                    let pt = (x, y)
+                    points.Add(pt)
+                    lookup.Add(pt) |> ignore))
 
-        let isSquare (p1, p2, p3, p4) =
+        let n = points.Count
+        let mutable edgeMatches = 0
 
-            let getDist (x1, y1) (x2, y2) =
-                (pown (x2 - x1) 2) + (pown (y2 - y1) 2)
+        for i = 0 to n - 1 do
+            let (x1, y1) = points[i]
+            for j = 0 to n - 1 do
+                if i <> j then
+                    let (x2, y2) = points[j]
+                    let dx = x2 - x1
+                    let dy = y2 - y1
+                    let p3 = (x2 - dy, y2 + dx)
+                    let p4 = (x1 - dy, y1 + dx)
 
-            let dists =
-                [|
-                getDist p1 p2
-                getDist p1 p3
-                getDist p1 p4
-                getDist p2 p3
-                getDist p2 p4
-                getDist p3 p4
-                |]
-                |> Array.sort   
+                    if lookup.Contains(p3) && lookup.Contains(p4) then
+                        edgeMatches <- edgeMatches + 1
 
-            dists[0] > 0 // no duplicate points
-
-            && dists[0] =  dists[1]
-            && dists[0] =  dists[2]
-            && dists[0] =  dists[3] // four equal sizes
-
-            && dists[4] =  dists[5] // two equal diagonals
-
-        setsOfFour
-        |> Seq.filter isSquare
-        |> Seq.length
-        |> fun x -> x / 24
+        edgeMatches / 4
