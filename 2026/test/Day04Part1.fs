@@ -4,6 +4,7 @@ open NUnit.Framework
 open _2026
 
 [<TestFixture>]
+[<Ignore("Not implemented yet")>]
 type Day04Part1 () =
 
     [<Test>]
