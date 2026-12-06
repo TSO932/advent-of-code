@@ -7,31 +7,67 @@ module Day06Part1 =
 
     let run (input: seq<string>) =
 
-        let connectionCount = Dictionary<string, int>()
+        // Section 1 - Build dictionary of connected lights
 
-        let incrementBy lightId n =
-            match connectionCount.TryGetValue(lightId) with
-            | true, value -> connectionCount[lightId] <- connectionCount[lightId] + n
-            | false, _ -> connectionCount.Add(lightId, n)
+        let connectedLights = Dictionary<string, seq<string>>()
+
+        let addLights lightA lightB =
+
+            let addLight a b =
+                match connectedLights.TryGetValue(a) with
+                | true, value -> connectedLights[a] <- Seq.append value (Seq.singleton b)
+                | false, _ -> connectedLights.Add(a, Seq.singleton b)
+
+            addLight lightA lightB
+            addLight lightB lightA
 
         let parseLine(inputLine:string) =
 
             let lights = inputLine.Split([|'-'; ','|])
         
-            lights
-            |> Seq.tail
-            |> Seq.iter (fun lightId -> incrementBy lightId 1)
+            let firstLight = Seq.head lights
 
             lights
-            |> Seq.head
-            |> fun lightId -> incrementBy lightId (Seq.length lights - 1)
+            |> Seq.tail
+            |> Seq.iter (fun thisLight -> addLights thisLight firstLight)
 
         input
         |> Seq.iter parseLine
 
+        // Section 2 - Peel away onion
+
+        let rec removeOuterRectangle () =
+
+            let edgePieces =
+                connectedLights
+                |> Seq.filter (fun connectedLights -> Seq.length connectedLights.Value < 4)
+                |> Seq.map (fun e -> e.Key)
+                |> Seq.toArray
+
+            if edgePieces.Length = 0 then
+                ()
+            elif edgePieces.Length = connectedLights.Count then
+                ()
+            else
+                edgePieces
+                |> Seq.iter (fun light -> connectedLights.Remove(light) |> ignore)
+
+                let lights = Seq.toArray connectedLights.Keys
+
+                for light in lights do
+                    connectedLights[light] <-
+                        connectedLights[light]
+                        |> Seq.filter (fun lght -> not (Array.contains lght edgePieces))
+
+                removeOuterRectangle ()
+
+        removeOuterRectangle ()
+
+        // Section 3 - Return final value
+
         let mostConnectedLight = 
-            connectionCount
-            |> Seq.maxBy (fun entry -> entry.Value)
+            connectedLights
+            |> Seq.maxBy (fun entry -> Seq.length entry.Value)
 
         mostConnectedLight.Key
         |> Int32.Parse
