@@ -89,10 +89,14 @@ module Day07Part1 =
             let absCount = absolutePositions.Count
             convertPositions ()
 
-            if absCount < absolutePositions.Count then
+            if absCount < absolutePositions.Count then               
                 convertAllPositions ()
               
         convertAllPositions ()
+
+        // printfn "ABS %i %A" (absolutePositions.Count) absolutePositions
+        // printfn "REL %i %A" (relativePositions.Count) relativePositions
+        // printfn "HAL %i %A" (halfwayPositions.Count) halfwayPositions
 
         absolutePositions
 
