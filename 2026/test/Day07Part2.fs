@@ -10,6 +10,7 @@ type Day07Part2 () =
     let getInput testNumber =
         AoC.Input.getTestInput 2026 7 testNumber
 
-    // [<Test>]
+    [<Test>]
+    [<Ignore("Not implemented")>]
     member _.Example1() =
         Assert.That(Day07Part2.run(getInput 1), Is.EqualTo("10185,13797"))
