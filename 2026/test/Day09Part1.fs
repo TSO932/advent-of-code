@@ -17,8 +17,48 @@ type Day09Part1 () =
 
     [<Test>]
     member _.CalculateTimeExample1() =
-        Assert.That(calcTime(getInput 3), Is.EqualTo(50104L))
+        Assert.That(calcTime(getInput 51), Is.EqualTo(290521L))
 
     [<Test>]
     member _.CalculateTimeExample2() =
-        Assert.That(calcTime(getInput 5), Is.EqualTo(1853455L))
+        Assert.That(calcTime(getInput 2), Is.EqualTo(50104L))
+
+    [<Test>]
+    member _.CalculateTimeExample3() =
+        Assert.That(calcTime(getInput 53), Is.EqualTo(1853455L))
+
+    [<Test>]
+    member _.CountDamagedTiles() =
+
+        let actualResult =
+            getInput 1
+            |> Day09Part1.getArray
+            |> Day09Part1.countDamagedTiles
+
+        Assert.That(actualResult, Is.EqualTo(30))
+
+    [<Test>]
+    member _.FixAllTiles() =
+
+        let actualResult =
+            getInput 1
+            |> Day09Part1.getArray
+            |> Day09Part1.fixAllTiles
+
+        let expectedResult =
+            getInput 51
+            |> Day09Part1.getArray
+
+        Assert.That(actualResult, Is.EqualTo(expectedResult))
+
+    [<Test>]
+    member _.Example1() =
+        Assert.That(Day09Part1.run(getInput 1), Is.EqualTo(290521L))
+ 
+    [<Test>]
+    member _.Example2() =
+        Assert.That(Day09Part1.run(getInput 2), Is.EqualTo(50104L))
+
+    [<Test>]
+    member _.Example3() =
+        Assert.That(Day09Part1.run(getInput 3), Is.EqualTo(1853455L))
