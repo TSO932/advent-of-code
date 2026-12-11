@@ -105,9 +105,9 @@ module Day10Part1 =
         let robotShelters = Seq.zip robots shelters
 
         let getDistance(currentRobot, currentShelter) =
-        // Based on the puzzle input, each robots is isolated from the others in the same region.
-        // Therefore, the code assumes that their paths will not overlap;
-        // and that a simple sort is all that's needed to pair up the robots with their shelters.
+            // Based on the puzzle input, each robot is isolated from the others in the same region.
+            // Therefore, the code assumes that their paths will not overlap;
+            // and that a simple sort is all that's needed to pair up the robots with their shelters.
 
             let closedSquares = HashSet<int * int>()
 
