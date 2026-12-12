@@ -11,18 +11,18 @@ module Day11Part1 =
         lessThan: int64
     }
 
-    let run (input: seq<string>) =
+    let processInstruction (a: int64) (instruction: InstructionSet) : int64 =
 
-        let processInstruction (a: int64) (instruction: InstructionSet) : int64 =
-
-            if a > instruction.greaterThan && a < instruction.lessThan then
-                if instruction.isAddTo then
-                    a + instruction.x
-                else
-                    instruction.x - a
+        if a > instruction.greaterThan && a < instruction.lessThan then
+            if instruction.isAddTo then
+                a + instruction.x
             else
-                a
-            
+                instruction.x - a
+        else
+            a
+
+    let run (input: seq<string>) =
+           
         let parseLine (line:string) =
 
             let segments =

@@ -75,12 +75,13 @@ module Day11Part2 =
                 yield! Option.toArray fromFalseBranch
             |]
 
-    let run (input: seq<string>) =
-        let unprocessInstructions (ranges: (int64 * int64) array) (instruction: InstructionSet) : (int64 * int64) array =
+    let unprocessInstructions (ranges: (int64 * int64) array) (instruction: InstructionSet) : (int64 * int64) array =
 
-            ranges
-            |> Array.collect (fun range -> unprocessInstruction range instruction)
-            |> dedupeRanges
+        ranges
+        |> Array.collect (fun range -> unprocessInstruction range instruction)
+        |> dedupeRanges
+
+    let run (input: seq<string>) =
 
         let parseLine (line:string) =
 
